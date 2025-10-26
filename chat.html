@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Chat</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<h1>Chat</h1>
+<select id="peer"></select>
+<div id="messages" style="height:300px;overflow:auto;border:1px solid #ddd"></div>
+<input id="msg" placeholder="Message" />
+<button id="send">Send</button>
+
+<script src="https://cdn.socket.io/4.7.0/socket.io.min.js"></script>
+<script>
+const API = 'http://localhost:5000/api';
+const token = localStorage.getItem('token');
+const user = JSON.parse(localStorage.getItem('user'));
+if (!token) location='login.html';
+
+const socket = io('http://localhost:5000');
+socket.on('connect', () => {
+  socket.emit('identify', user.id);
+});
+socket.on('new_message', (m) => {
+  addMsg(m);
+});
+socket.on('message_sent', (m) => addMsg(m));
+
+async function loadPeers(){
+  // simple: load connections
+  const res = await fetch(API + '/connections', { headers: { Authorization: 'Bearer ' + token }});
+  const conns = await res.json();
+  const sel = document.getElementById('peer');
+  sel.innerHTML = conns.map(c => {
+    const other = (c.userA === user.id) ? c.userB : c.userA;
+    return `<option value="${other}">${other}</option>`;
+  }).join('');
+}
+function addMsg(m){
+  const d = document.getElementById('messages');
+  d.innerHTML += `<div><b>${m.fromId === user.id ? 'You' : 'They'}:</b> ${m.content}</div>`;
+  d.scrollTop = d.scrollHeight;
+}
+document.getElementById('send').onclick = () => {
+  const toId = parseInt(document.getElementById('peer').value);
+  const content = document.getElementById('msg').value;
+  if (!toId || !content) return;
+  socket.emit('private_message', { fromId: user.id, toId, content });
+  document.getElementById('msg').value = '';
+};
+
+loadPeers();
+</script></body></html>

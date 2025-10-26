@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelancer Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="logo">LinkedX Freelancer</div>
+    <ul class="nav-links">
+      <li><button id="jobFeedBtn">Job Feed</button></li>
+      <li><button id="applicationsBtn">My Applications</button></li>
+      <li><button id="profileBtn">Profile</button></li>
+      <li><button id="editProfileBtn">Edit Profile</button></li>
+      <li><button class="logout-btn" id="logoutBtn">Logout</button></li>
+    </ul>
+  </nav>
+
+  <!-- Dashboard Sections -->
+  <div class="dashboard">
+    
+    <!-- Job Feed Section -->
+    <section id="jobFeedSection" class="page-section active">
+      <h2>Available Jobs</h2>
+      <div id="jobList">
+        <!-- Job cards will load dynamically -->
+      </div>
+    </section>
+
+    <!-- My Applications Section -->
+    <section id="applicationsSection" class="page-section hidden">
+      <h2>My Applications</h2>
+      <div id="applicationList">
+        <!-- Applications will load dynamically -->
+      </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profileSection" class="page-section hidden">
+      <h2>My Profile</h2>
+      <div class="profile-section">
+        <p><strong>Name:</strong> <span id="profileName">Ramalakshmi</span></p>
+        <p><strong>Email:</strong> <span id="profileEmail">rama@example.com</span></p>
+        <p><strong>Skills:</strong> <span id="profileSkills">React, Node.js, MongoDB</span></p>
+      </div>
+    </section>
+
+    <!-- Edit Profile Section -->
+    <section id="editProfileSection" class="page-section hidden">
+      <h2>Edit Profile</h2>
+      <form id="editProfileForm">
+        <input type="text" id="editName" placeholder="Enter new name" />
+        <input type="email" id="editEmail" placeholder="Enter new email" />
+        <input type="text" id="editSkills" placeholder="Enter your skills" />
+        <button type="submit">Save Changes</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="dashboard_freelancer.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedX | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Login to <span style="color:#ff7b00;">LinkedX</span></h1>
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email" required>
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" required>
+      <button type="submit" class="btn">Login</button>
+      <p>Don’t have an account? <a href="signup.html">Sign up here</a></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      if (!email || !password) {
+        alert("Please fill out all fields!");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (!user) {
+        alert("Invalid email or password!");
+      } else {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        alert("Login successful!");
+        window.location.href = user.role.toLowerCase() === 'producer'
+          ? 'dashboard_producer.html'
+          : 'dashboard_freelancer.html';
+      }
+    });
+  </script>
+</body>
+</html>

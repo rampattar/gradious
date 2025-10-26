@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>LinkedX - Register</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <h1>Register</h1>
+  <form id="registerForm">
+    <input name="name" placeholder="Full name" required /><br>
+    <input name="email" placeholder="Email" type="email" required /><br>
+    <input name="password" placeholder="Password" type="password" required /><br>
+    <select name="role">
+      <option value="freelancer">Freelancer</option>
+      <option value="producer">Producer</option>
+    </select><br>
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    const API = 'http://localhost:5000/api';
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        password: form.password.value,
+        role: form.role.value
+      };
+      const res = await fetch(API + '/auth/register', {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (res.ok) {
+        localStorage.setItem('token', json.token);
+        localStorage.setItem('user', JSON.stringify(json.user));
+        window.location = json.user.role === 'producer' ? 'dashboard_producer.html' : 'dashboard_freelancer.html';
+      } else alert(json.msg || 'Error');
+    });
+  </script>
+</body>
+</html>

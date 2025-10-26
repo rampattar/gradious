@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Producer Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <h1 class="logo">LinkedX</h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#" id="home">Home</a></li>
+        <li><a href="#" id="my-jobs">My Jobs</a></li>
+        <li><a href="#" id="profile">Profile</a></li>
+        <li><button id="logout" class="logout-btn">Logout</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <section class="welcome">
+      <h2>Welcome, <span id="producer-name">Producer</span> 👋</h2>
+      <p>Post new jobs and connect with top freelancers.</p>
+    </section>
+
+    <section class="job-section">
+      <h3>Post a New Job</h3>
+      <form id="jobForm">
+        <input type="text" id="jobTitle" placeholder="Job Title" required>
+        <textarea id="jobDescription" placeholder="Job Description" required></textarea>
+        <button type="submit">Post Job</button>
+      </form>
+    </section>
+
+    <section class="posted-jobs">
+      <h3>Your Posted Jobs</h3>
+      <div id="jobList" class="job-list"></div>
+    </section>
+  </main>
+
+  <script src="js/dashboard_producer.js"></script>
+</body>
+</html>

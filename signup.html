@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedX | Signup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Join <span style="color:#ff7b00;">LinkedX</span></h1>
+    <form id="signupForm">
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required>
+
+      <label>Role</label>
+      <select id="role" required>
+        <option value="">Select role</option>
+        <option value="Freelancer">Freelancer</option>
+        <option value="Producer">Producer</option>
+      </select>
+
+      <button type="submit" class="btn">Sign Up</button>
+      <p>Already have an account? <a href="login.html">Login here</a></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const role = document.getElementById('role').value.trim();
+
+      if (!name || !email || !password || !role) {
+        alert("Please fill all the fields!");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+
+      if (users.some(u => u.email === email)) {
+        alert("Email already registered!");
+        return;
+      }
+
+      const newUser = { name, email, password, role };
+      users.push(newUser);
+      localStorage.setItem('users', JSON.stringify(users));
+      localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+      alert("Signup successful!");
+      window.location.href = role.toLowerCase() === 'producer'
+        ? 'dashboard_producer.html'
+        : 'dashboard_freelancer.html';
+    });
+  </script>
+</body>
+</html>
